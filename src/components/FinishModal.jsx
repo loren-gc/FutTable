@@ -1,4 +1,3 @@
-/*
 import React, { useState } from 'react';
 
 export default function FinishModal({ standings, onCancel, onConfirmReset }) {
@@ -71,8 +70,9 @@ export default function FinishModal({ standings, onCancel, onConfirmReset }) {
     </div>
   );
 }
-*/
 
+
+/*
 import React, { useState } from 'react';
 
 const FINISH_PASSWORD = 'fute2026'; // Altere para a senha do seu campeonato
@@ -172,3 +172,4 @@ export default function FinishModal({ standings, onCancel, onConfirmReset }) {
     </div>
   );
 }
+*/
