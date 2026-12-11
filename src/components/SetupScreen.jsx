@@ -1,18 +1,18 @@
 import React, { useState } from 'react';
 
 const PRESET_COLORS = [
-  '#2563eb', // Azul
-  '#dc2626', // Vermelho
-  '#16a34a', // Verde
-  '#eab308', // Amarelo
-  '#9333ea', // Roxo
-  '#ea580c', // Laranja
-  '#0891b2', // Ciano
-  '#db2777', // Rosa
-  '#475569', // Cinza
-  '#0f172a', // Preto
-  '#65a30d', // Lima
-  '#b45309', // Marrom
+  { hex: '#2563eb', name: 'Azul' },
+  { hex: '#dc2626', name: 'Vermelho' },
+  { hex: '#16a34a', name: 'Verde' },
+  { hex: '#eab308', name: 'Amarelo' },
+  { hex: '#9333ea', name: 'Roxo' },
+  { hex: '#ea580c', name: 'Laranja' },
+  { hex: '#0891b2', name: 'Ciano' },
+  { hex: '#db2777', name: 'Rosa' },
+  { hex: '#f8fafc', name: 'Branco' },
+  { hex: '#0f172a', name: 'Preto' },
+  { hex: '#65a30d', name: 'Lima' },
+  { hex: '#94a3b8', name: 'Cinza' },
 ];
 
 function buildInitialTeams(count) {
@@ -21,7 +21,7 @@ function buildInitialTeams(count) {
     return {
       id: letter,
       name: `Time ${letter}`,
-      color: PRESET_COLORS[idx % PRESET_COLORS.length],
+      color: PRESET_COLORS[idx % PRESET_COLORS.length].hex,
     };
   });
 }
@@ -69,8 +69,8 @@ export default function SetupScreen({ onStart }) {
                 </option>
               ))}
             </select>
-            <span style={{ fontSize: '0.88rem', color: 'var(--text-muted)' }}>
-              Total de {teamCount * (teamCount - 1)} jogos (ida e volta)
+            <span className="games-summary">
+              {teamCount * (teamCount - 1)} jogos (ida e volta)
             </span>
           </div>
         </div>
@@ -89,13 +89,23 @@ export default function SetupScreen({ onStart }) {
                 />
                 <span>{team.name}</span>
               </div>
-              <input
-                type="color"
-                className="color-input"
-                value={team.color}
-                onChange={(e) => handleColorChange(team.id, e.target.value)}
-                aria-label={`Cor do ${team.name}`}
-              />
+
+              <div className="color-palette" role="radiogroup" aria-label={`Cor do ${team.name}`}>
+                {PRESET_COLORS.map((c) => {
+                  const selected = team.color === c.hex;
+                  return (
+                    <button
+                      key={c.hex}
+                      type="button"
+                      className={`color-swatch ${selected ? 'selected' : ''}`}
+                      style={{ backgroundColor: c.hex }}
+                      onClick={() => handleColorChange(team.id, c.hex)}
+                      aria-label={`${c.name} para ${team.name}`}
+                      aria-pressed={selected}
+                    />
+                  );
+                })}
+              </div>
             </div>
           ))}
         </div>
