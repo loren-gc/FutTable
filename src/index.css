@@ -535,3 +535,29 @@ body {
     height: 42px;
   }
 }
+
+.team-setup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.color-trigger {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+
+.color-trigger:active {
+  transform: scale(0.94);
+}
+
+.color-trigger.active {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px var(--accent);
+}
