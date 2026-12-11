@@ -561,3 +561,35 @@ body {
   border-color: #ffffff;
   box-shadow: 0 0 0 2px var(--accent);
 }
+
+
+/* SECAO PARA A SENHA!!!!! */
+
+
+.password-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  text-align: center;
+}
+
+.password-input:focus {
+  outline: 2px solid var(--accent);
+  border-color: transparent;
+}
+
+.password-error {
+  color: #f87171 !important;
+  font-size: 0.85rem !important;
+  font-weight: 600;
+  margin-bottom: 14px !important;
+}
+
+
+/* FIM DA SECAO PARA A SENHA!!!!! */
